@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimi Claw Control Center</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定义 Toggle 开关样式 */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10b981;
+        }
+
+        .toggle-checkbox:checked+.toggle-label {
+            background-color: #10b981;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-200 min-h-screen font-sans">
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- 顶部导航 (Header) -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 pb-6 border-b border-slate-800">
+            <h1
+                class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-emerald-400 tracking-tight mb-4 md:mb-0">
+                Kimi Claw Control Center
+            </h1>
+            <div class="flex items-center space-x-3 bg-slate-800/50 px-4 py-2 rounded-full border border-slate-700">
+                <span class="relative flex h-3 w-3">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">System Online</span>
+            </div>
+        </header>
+
+        <!-- 布局 (Grid Layout) -->
+        <main class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- 左栏 (Settings) -->
+            <section class="md:col-span-1">
+                <div class="bg-slate-800/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700 shadow-xl h-full">
+                    <div class="flex items-center mb-6">
+                        <svg class="w-5 h-5 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <h2 class="text-xl font-bold text-slate-100">Settings</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Auto Reply Toggle -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400 font-medium">Auto Reply</span>
+                            <div
+                                class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="toggle" id="auto_reply"
+                                    class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer outline-none" />
+                                <label for="auto_reply"
+                                    class="toggle-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer"></label>
+                            </div>
+                        </div>
+
+                        <!-- Max Tasks -->
+                        <div class="space-y-2">
+                            <label class="text-slate-400 text-sm font-medium">Max Tasks</label>
+                            <div class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-4 py-2 text-indigo-400 font-mono text-lg"
+                                id="max_tasks">
+                                --
+                            </div>
+                        </div>
+
+                        <!-- Interval Seconds -->
+                        <div class="space-y-2">
+                            <label class="text-slate-400 text-sm font-medium">Interval (seconds)</label>
+                            <div class="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-4 py-2 text-emerald-400 font-mono text-lg"
+                                id="interval_seconds">
+                                --
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右栏 (Live Monitor) -->
+            <section class="md:col-span-2">
+                <div
+                    class="bg-black/30 backdrop-blur-sm rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col h-full min-h-[500px]">
+                    <div class="bg-slate-800/60 px-6 py-4 border-b border-slate-700 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="flex space-x-1.5 mr-4">
+                                <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            </div>
+                            <h2 class="text-lg font-semibold text-slate-100 italic">Execution Logs</h2>
+                        </div>
+                        <span class="text-xs text-slate-500 font-mono">STDOUT/STDERR</span>
+                    </div>
+                    <!-- 日志显示区 (留白) -->
+                    <div id="logs-area"
+                        class="flex-grow p-6 font-mono text-sm overflow-y-auto bg-black/40 text-slate-400 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
+                        <div class="animate-pulse flex space-y-4 flex-col">
+                            <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+                            <div class="h-4 bg-slate-800 rounded w-1/2"></div>
+                            <div class="h-4 bg-slate-800 rounded w-5/6"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 核心逻辑：获取后端配置数据 -->
+    <script>
+        async function fetchConfig() {
+            const CONFIG_URL = 'http://localhost:8000/api/config';
+            const logArea = document.getElementById('logs-area');
+
+            try {
+                const response = await fetch(CONFIG_URL);
+                if (!response.ok) throw new Error('Network response was not ok');
+
+                const config = await response.json();
+
+                // 动态填入数据
+                document.getElementById('auto_reply').checked = config.auto_reply;
+                document.getElementById('max_tasks').innerText = config.max_tasks;
+                document.getElementById('interval_seconds').innerText = config.interval_seconds;
+
+                // 清除日志区的 Loading 占位，并添加成功提示
+                logArea.innerHTML = '<div class="text-emerald-500 font-bold mb-2">[SUCCESS] Configuration loaded from API.</div>';
+                logArea.innerHTML += `<div class="text-slate-500">[INFO] Max Tasks set to: ${config.max_tasks}</div>`;
+                logArea.innerHTML += `<div class="text-slate-500">[INFO] Interval set to: ${config.interval_seconds}s</div>`;
+
+            } catch (error) {
+                console.error('Failed to fetch config:', error);
+                logArea.innerHTML = `<div class="text-rose-500 font-bold">[ERROR] Failed to fetch configuration: ${error.message}</div>`;
+                logArea.innerHTML += '<div class="text-slate-500 mt-2">请确保后端服务在 http://localhost:8000 运行正常。</div>';
+            }
+        }
+
+        // WebSocket 连接逻辑
+        function connectWebSocket() {
+            const WS_URL = 'ws://localhost:8000/ws/logs';
+            const logArea = document.getElementById('logs-area');
+            const ws = new WebSocket(WS_URL);
+
+            ws.onopen = () => {
+                const statusLine = document.createElement('div');
+                statusLine.className = 'text-emerald-500 font-bold mb-2 border-b border-slate-800 pb-2';
+                statusLine.innerText = '[SYSTEM] WebSocket Connected. Real-time logging active.';
+                logArea.appendChild(statusLine);
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                appendLog(data);
+            };
+
+            ws.onclose = () => {
+                console.log('WebSocket disconnected');
+                const offlineLine = document.createElement('div');
+                offlineLine.className = 'text-rose-500 font-bold mt-2';
+                offlineLine.innerText = '[SYSTEM] WebSocket Disconnected. Reconnecting in 3s...';
+                logArea.appendChild(offlineLine);
+                setTimeout(connectWebSocket, 3000);
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+        }
+
+        // 追加日志并处理样式
+        function appendLog(log) {
+            const logArea = document.getElementById('logs-area');
+            const logLine = document.createElement('div');
+            logLine.className = 'flex space-x-3 mb-1.5 animate-in fade-in slide-in-from-left-2 duration-300';
+
+            // 根据级别确定颜色
+            let levelColor = 'text-slate-200'; // INFO (Default: White)
+            if (log.level === 'SUCCESS') levelColor = 'text-emerald-400';
+            if (log.level === 'WARNING') levelColor = 'text-amber-400';
+
+            logLine.innerHTML = `
+                <span class="text-slate-600 shrink-0">[${log.time}]</span>
+                <span class="${levelColor} font-bold shrink-0 w-20">${log.level}</span>
+                <span class="text-slate-300">${log.msg}</span>
+            `;
+
+            logArea.appendChild(logLine);
+
+            // 自动滚动到底部
+            logArea.scrollTop = logArea.scrollHeight;
+
+            // 限制日志条数，防止内存溢出 (保留最后 100 条)
+            if (logArea.children.length > 100) {
+                logArea.removeChild(logArea.firstChild);
+            }
+        }
+
+        // 页面下载后自动调用
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchConfig();
+            connectWebSocket();
+        });
+    </script>
+</body>
+
+</html>
